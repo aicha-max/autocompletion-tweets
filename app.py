@@ -23,11 +23,18 @@ MAX_INPUT_LEN = 27
 # 2. Chargement du modèle
 # --------------------------------
 
+from huggingface_hub import hf_hub_download
+
 @st.cache_resource
 def charger_modele():
-    modele = tf.keras.models.load_model(
-        "modele_autocompletion.keras"
+
+    chemin_modele = hf_hub_download(
+        repo_id="aicha-max/autocompletion-tweets-lstm",
+        filename="modele_autocompletion.keras",
+        repo_type="model"
     )
+
+    modele = tf.keras.models.load_model(chemin_modele)
 
     with open("tokenizer.pkl", "rb") as fichier:
         tokenizer = pickle.load(fichier)
